@@ -1,4 +1,4 @@
-# Core runtime dependencies for fast-ann-training
+# Core runtime dependencies for spela-training
 
 torch>=2.1
 

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spela-training"
+version = "0.1.0"
+description = "PyTorch implementation of the SPELA(O) single-forward-pass training algorithm"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "spela-training contributors"}]
+dependencies = [
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+vision = ["torchvision>=0.16"]
+tensorflow = ["tensorflow>=2.15"]
+dev = [
+    "pytest>=7",
+    "ruff>=0.4",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["spela_train", "spela_train_tf"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
